@@ -25,7 +25,7 @@ In your profile page, you could click on the "Friends" button to list all friend
 
 ![Friends](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriends.PNG)
 
-In your profile page, you could click on the "Friends Request" button to list all friend requests you have. You could either deny or accept their requests.
+In your profile page, you could click on the "Friend Requests" button to list all friend requests you have. You could either deny or accept their requests.
 
 ![Friend Requests](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriendRequest.PNG)
 
