@@ -27,10 +27,11 @@ When hitting the add button from the homepage you will be taken to this create p
 
 When clicking on a single post you see the details about this post. If you are the author of the post near the top right there will be a drop down box which will allow you to either edit or delete a post. Deleting a post will remove this post and redirect you back to the homepage. Choosing edit post will bring you to the edit post page.
 
-![](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/AddFriend.PNG)
+![View Post](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewPost.PNG)
+
 When clicking on the author's name, mandala will bring you to this author's profile. If you two are friends or your request has been accepted by this author, you will not see the "Add Friend" button. If you two are strangers, you could click "Add Friend" button to send a friend request.
 
-![View Post](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewPost.PNG)
+![](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/AddFriend.PNG)
 
 The edit post page will bring you to a page similar to add post, where you can now edit the contents of your post.
 After making all the edits you want, clicking the edit button will change the post and redirect you back the homepage.
