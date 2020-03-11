@@ -23,7 +23,7 @@ When in your profile you will be able to view your current name, email, etc. and
 
 In your profile page, you could click on the "Friends" button to list all friends you have. You may want to delete friends by clicking "Delete" button.
 
-![Friedns](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriendRequest.PNG)
+![Friends](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriends.PNG)
 
 In your profile page, you could click on the "Friends Request" button to list all friend requests you have. You could either deny or accept their requests.
 
