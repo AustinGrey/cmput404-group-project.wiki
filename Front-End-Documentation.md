@@ -16,10 +16,18 @@ Once you have logged in you will be taken to the Mandala homepage. This will hav
  
 ![Main Page](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/MainPage.PNG)
 
-When in your profile you will be able to view your current name, email, etc. and be able to edit these.
+When in your profile you will be able to view your current name, email, etc. and be able to edit these. You are also able to delete your account.
 
 
 ![Profile](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/Profile.PNG)
+
+In your profile page, you could click on the "Friends" button to list all friends you have. You may want to delete friends by clicking "Delete" button.
+
+![Friedns](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriendRequest.PNG)
+
+In your profile page, you could click on the "Friends Request" button to list all friend requests you have. You could either deny or accept their requests.
+
+![Friend Requests](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriendRequest.PNG)
 
 When hitting the add button from the homepage you will be taken to this create page. This will create a post under the user currently logged in.
 
