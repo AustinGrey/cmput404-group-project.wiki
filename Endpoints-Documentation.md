@@ -240,3 +240,159 @@
 - request method: GET
 
 
+#### http://service/author/posts retrieve posts that are visible to the currently authenticated user
+- request method: GET 
+- If a page is provided, it retreives the posts in that page else returns page 0
+- If a size is provided, retrieves pages as the size, up to the maximum set on the server (50). If no size is provided retrieves the default page size (10)
+- example response:
+```
+{
+    "query": "posts",
+    "count": 11,
+    "size": 10,
+    "previous": "http://127.0.0.1:8000/author/posts?page=1",
+    # Array of posts
+    "posts": [
+        {
+            "id": "2d5e7bd7-4c0f-4da2-8d10-5731028b8e3d",
+            "title": "public Post by Test",
+            "source": "http://lastplaceigotthisfrom.com/posts/yyyyy",
+            "origin": "http://whereitcamefrom.com/posts/zzzzz",
+            "description": "post to  test visibility = Public",
+            "contentType": "text/markdown",
+            "content": "This is a public post by test",
+            "author": {
+                "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
+                "email": "test@test.com",
+                "bio": "",
+                "host": "127.0.0.1:8000",
+                "firstName": "test",
+                "lastName": "testln",
+                "displayName": "",
+                "url": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
+                "github": ""
+            },
+            "categories": [
+                "public post"
+            ],
+            "count": 3,
+            "size": 10,
+            "next": "http://127.0.0.1:8000/posts/2d5e7bd7-4c0f-4da2-8d10-5731028b8e3d/comments",
+            # Array of comments on the post
+            "comments": [
+                {
+                    "id": "9a48eeac-2827-4c77-b729-d8f588414df5",
+                    "contentType": "text/markdown",
+                    "comment": "comment 6",
+                    "published": "2020-03-10 18:09:58.373697+00:00",
+                    "author": {
+                        "id": "127.0.0.1:8000/author/66e6c59143a948e5b7b7072b6c2d5229",
+                        "email": "lara@lara.com",
+                        "bio": "Hi, I am lara",
+                        "host": "127.0.0.1:8000",
+                        "firstName": "Lara",
+                        "lastName": "Smith",
+                        "displayName": "Greg Johnson",
+                        "url": "127.0.0.1:8000/author/66e6c59143a948e5b7b7072b6c2d5229",
+                        "github": "http://github.com/gjohnson"
+                    }
+                },
+                {
+                    "id": "33ddf889-752f-4cad-be38-258b2332e0de",
+                    "contentType": "text/markdown",
+                    "comment": "comment 5",
+                    "published": "2020-03-10 18:09:49.414395+00:00",
+                    "author": {
+                        "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
+                        "email": "test@test.com",
+                        "bio": "",
+                        "host": "127.0.0.1:8000",
+                        "firstName": "test",
+                        "lastName": "testln",
+                        "displayName": "",
+                        "url": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
+                        "github": ""
+                    }
+                },
+                {
+                    "id": "1d566374-b9aa-45a0-b2f1-e5975f26c09a",
+                    "contentType": "text/markdown",
+                    "comment": "comment 2",
+                    "published": "2020-03-10 18:09:27.703819+00:00",
+                    "author": {
+                        "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
+                        "email": "test@test.com",
+                        "bio": "",
+                        "host": "127.0.0.1:8000",
+                        "firstName": "test",
+                        "lastName": "testln",
+                        "displayName": "",
+                        "url": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
+                        "github": ""
+                    }
+                }
+            ],
+            "published": "2020-03-10 16:16:17.092346+00:00",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        }
+    ]
+}
+```
+- response status code:
+* 404: author not found
+* 403: You must be logged in to access this Endpoint
+* 200: success retrieval of visible posts
+
+
+#### http://service/author/{author_id}/posts retrieves all posts made by {AUTHOR_ID} visible to the currently authenticated user
+- request method: GET 
+- url parameter: **author_id**: UUID
+- If a page is provided, it retreives the posts in that page else returns page 0
+- If a size is provided, retrieves pages as the size, up to the maximum set on the server (50). If no size is provided retrieves the default page size (10)
+- example response:
+```
+{
+    "query": "posts",
+    "count": 1,
+    "size": 10,
+    "posts": [
+        {
+            "id": "e0f2ff2d-2103-4e30-93bb-01c18112a235",
+            "title": "server Post by Mary",
+            "source": "http://lastplaceigotthisfrom.com/posts/yyyyy",
+            "origin": "http://whereitcamefrom.com/posts/zzzzz",
+            "description": "testing stream",
+            "contentType": "text/markdown",
+            "content": "this is a server post by mary",
+            "author": {
+                "id": "127.0.0.1:8000/author/ee1172c76b0d4b4193bc8209249ed01e",
+                "email": "mary@mary.com",
+                "bio": "",
+                "host": "127.0.0.1:8000",
+                "firstName": "mary",
+                "lastName": "M",
+                "displayName": "",
+                "url": "127.0.0.1:8000/author/ee1172c76b0d4b4193bc8209249ed01e",
+                "github": ""
+            },
+            "categories": [
+                "server post"
+            ],
+            "count": 0,
+            "size": 10,
+            "next": "127.0.0.1:8000/posts/e0f2ff2d-2103-4e30-93bb-01c18112a235/comments",
+            "comments": [],
+            "published": "2020-03-10 16:27:34.072122+00:00",
+            "visibility": "SERVERONLY",
+            "visibleTo": [],
+            "unlisted": false
+        }
+    ]
+}
+```
+- response status code:
+* 404: author not found, User does not exist
+* 403: You must be logged in to access this Endpoint
+* 200: success retrieval of visible posts
