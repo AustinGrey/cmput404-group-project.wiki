@@ -26,7 +26,10 @@
   "bio": "Hi, I'm Lara"
 } 
 ```
-
+- response status code:
+* 404: author not found 
+* 405: request methods not allowed
+* 200: success retrieval of author information
 
 #### http://service/author/<str:author1_id>/friends/<path:author2_id>/ Ask if 2 authors are friends
 - request method: GET 
@@ -43,6 +46,9 @@
         "friends": true
 }
 ```
+- response status code:
+* 405: request methods not allowed 
+* 200: succesfully retrieval of friendship information
 
 #### http://service/<str:author_id>/addfriend/ view a list of available authors to befriend
 - request method: GET 
@@ -58,7 +64,10 @@
     ]
 }
 ```
-
+- response status code: 
+405: request methods not allowed
+404: author record not found 
+200: succesfully retrieval of available friends information
 
 #### http://service/author/unfriend unfriend two authors given in request body
 - request method: POST
@@ -69,6 +78,11 @@
 	"friend_id" : "localhost:8000/author/99baa477e25b406696f0f61655716197"
 }
 ```
+- response status code: 
+- 422: request body missing field 
+- 405: request methods not allowed 
+- 404: trying to remove friendship that does not exist
+- 200: successfully removal of friendship
 
 #### http://service/author/<path:author_id>/friends/ 
 - url parameter: **author_id**: full url of author
@@ -114,6 +128,11 @@
 	]
 }
 ```
+- response status code:
+- 200: successful retrieval of information
+- 405: request methods not allowed 
+- 422: post body missing entries 
+
 
 #### http://service/friendrequest to make a friend request
 - request method: POST
@@ -136,6 +155,12 @@
 	}
 }
 ```
+- response status code: 
+- 422: post body missing entires
+- 200: firendrequest successfully sent 
+- 405: request methods not allowed 
+- 409: send friend request when two users already friended or already in a follow relationship
+
 
 #### http://service/friendrequest/handle
 
@@ -181,6 +206,12 @@
 }
 
 ```
+- response status code:
+- 405: request methods not allowed
+- 422: request body missing entries 
+- 404: handle a friend request that doesn't exist
+- 200: friend request successfully handled 
+
 #### http://service/friendrequest/<str:author_id> to retrieve pending requests of author 
 
 - request method: GET 
@@ -195,6 +226,10 @@
       ]
 }
 ```
+- response status code: 
+- 405: request method not allowed 
+- 200: successful retrieval of information
+
 #### http://service/user/login display user login page
 - request method: GET
 
