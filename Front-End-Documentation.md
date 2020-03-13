@@ -21,7 +21,7 @@ When in your profile you will be able to view your current name, email, etc. and
 
 ![Profile](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/Profile.PNG)
 
-In your profile page, you could click on the "Friends" button to list all friends you have. You may want to delete friends by clicking "Delete" button.
+In your profile page, you could click on the "Friends" button to list all friends you have. You may want to delete friends by clicking "Delete" button. Please refresh profile page after deleting friends.
 
 ![Friends](https://github.com/AustinGrey/cmput404-group-project/blob/master/doc/ViewFriends.PNG)
 
