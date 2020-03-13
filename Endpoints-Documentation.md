@@ -284,7 +284,7 @@
                     "id": "9a48eeac-2827-4c77-b729-d8f588414df5",
                     "contentType": "text/markdown",
                     "comment": "comment 6",
-                    "published": "2020-03-10 18:09:58.373697+00:00",
+                    "published": "2020-03-10T18:09:58.373Z",
                     "author": {
                         "id": "127.0.0.1:8000/author/66e6c59143a948e5b7b7072b6c2d5229",
                         "email": "lara@lara.com",
@@ -301,7 +301,7 @@
                     "id": "33ddf889-752f-4cad-be38-258b2332e0de",
                     "contentType": "text/markdown",
                     "comment": "comment 5",
-                    "published": "2020-03-10 18:09:49.414395+00:00",
+                    "published": "2020-03-10T18:09:49.414Z",
                     "author": {
                         "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
                         "email": "test@test.com",
@@ -318,7 +318,7 @@
                     "id": "1d566374-b9aa-45a0-b2f1-e5975f26c09a",
                     "contentType": "text/markdown",
                     "comment": "comment 2",
-                    "published": "2020-03-10 18:09:27.703819+00:00",
+                    "published": "2020-03-10T18:09:27.703Z",
                     "author": {
                         "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
                         "email": "test@test.com",
@@ -332,7 +332,7 @@
                     }
                 }
             ],
-            "published": "2020-03-10 16:16:17.092346+00:00",
+            "published": "2020-03-10T16:16:17.092Z",
             "visibility": "PUBLIC",
             "visibleTo": [],
             "unlisted": false
@@ -384,7 +384,7 @@
             "size": 10,
             "next": "127.0.0.1:8000/posts/e0f2ff2d-2103-4e30-93bb-01c18112a235/comments",
             "comments": [],
-            "published": "2020-03-10 16:27:34.072122+00:00",
+            "published": "2020-03-10T16:27:34.072Z",
             "visibility": "SERVERONLY",
             "visibleTo": [],
             "unlisted": false
