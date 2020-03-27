@@ -1,5 +1,5 @@
 
-#### http://service/<str:author_id>/ retrieve author's profile
+#### http://service/author/<str:author_id>/ retrieve author's profile
 - request method: GET 
 - url parameter: **author_id**: UUID
 - example response:
@@ -26,9 +26,48 @@
   "bio": "Hi, I'm Lara"
 } 
 ```
+
 - response status code:
 * 404: author not found 
 * 405: request methods not allowed
+* 200: success retrieval of author information
+
+#### http://service/author/ retrieve all authors registered on the server
+- request method: GET 
+- example response:
+
+```
+
+[
+{
+"id": "testing-mandala.herokuapp.com/author/ea9c2f9a980d4fe18a2988770417be19",
+"host": "testing-mandala.herokuapp.com",
+"url": "testing-mandala.herokuapp.com/author/ea9c2f9a980d4fe18a2988770417be19",
+"displayName": "dog",
+"firstName": "dog",
+"lastName": "dog"
+},
+{
+"id": "testing-mandala.herokuapp.com/author/562d7e0c594d4a44b2aa3e53d7cb84bb",
+"host": "testing-mandala.herokuapp.com",
+"url": "testing-mandala.herokuapp.com/author/562d7e0c594d4a44b2aa3e53d7cb84bb",
+"displayName": "cat",
+"firstName": "cat",
+"lastName": "cat"
+},
+{
+"id": "testing-mandala.herokuapp.com/author/301e977fc9f04a51aa9f41094526ff68",
+"host": "testing-mandala.herokuapp.com",
+"url": "testing-mandala.herokuapp.com/author/301e977fc9f04a51aa9f41094526ff68",
+"displayName": "ida",
+"firstName": "ida",
+"lastName": "ida"
+}
+]
+```
+
+- response status code:
+* 405: Method not allowed, only GET would work
 * 200: success retrieval of author information
 
 #### http://service/author/<str:author1_id>/friends/<path:author2_id>/ Ask if 2 authors are friends
@@ -49,6 +88,7 @@
 - response status code:
 * 405: request methods not allowed 
 * 200: succesfully retrieval of friendship information
+* 401: authentication required
 
 #### http://service/<str:author_id>/addfriend/ view a list of available authors to befriend
 - request method: GET 
@@ -132,6 +172,7 @@
 - 200: successful retrieval of information
 - 405: request methods not allowed 
 - 422: post body missing entries 
+- 401: Authentication required
 
 
 #### http://service/friendrequest to make a friend request
@@ -160,7 +201,7 @@
 - 200: firendrequest successfully sent 
 - 405: request methods not allowed 
 - 409: send friend request when two users already friended or already in a follow relationship
-
+- 401: Authentication required
 
 #### http://service/friendrequest/handle
 
