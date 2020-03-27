@@ -327,7 +327,7 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
                     "id": "9a48eeac-2827-4c77-b729-d8f588414df5",
                     "contentType": "text/markdown",
                     "comment": "comment 6",
-                    "published": "2020-03-10T18:09:58.373Z",
+                    "published": "2020-03-10T18:09:58+00:00",
                     "author": {
                         "id": "127.0.0.1:8000/author/66e6c59143a948e5b7b7072b6c2d5229",
                         "email": "lara@lara.com",
@@ -344,7 +344,7 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
                     "id": "33ddf889-752f-4cad-be38-258b2332e0de",
                     "contentType": "text/markdown",
                     "comment": "comment 5",
-                    "published": "2020-03-10T18:09:49.414Z",
+                    "published": "2020-03-10T18:09:49+00:00",
                     "author": {
                         "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
                         "email": "test@test.com",
@@ -361,7 +361,7 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
                     "id": "1d566374-b9aa-45a0-b2f1-e5975f26c09a",
                     "contentType": "text/markdown",
                     "comment": "comment 2",
-                    "published": "2020-03-10T18:09:27.703Z",
+                    "published": "2020-03-10T18:09:27+00:00",
                     "author": {
                         "id": "127.0.0.1:8000/author/42cc076ae73a46c58d0defa51be6751b",
                         "email": "test@test.com",
@@ -375,7 +375,7 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
                     }
                 }
             ],
-            "published": "2020-03-10T16:16:17.092Z",
+            "published": "2020-03-10T16:16:17+00:00",
             "visibility": "PUBLIC",
             "visibleTo": [],
             "unlisted": false
@@ -427,7 +427,7 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
             "size": 10,
             "next": "127.0.0.1:8000/posts/e0f2ff2d-2103-4e30-93bb-01c18112a235/comments",
             "comments": [],
-            "published": "2020-03-10T16:27:34.072Z",
+            "published": "2020-03-10T16:27:34+00:00",
             "visibility": "SERVERONLY",
             "visibleTo": [],
             "unlisted": false
