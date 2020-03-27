@@ -553,3 +553,39 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 - response status codes:
   - 200: successful retrieval of posts
   - 401: you did not send Authentication: basic {base64 of 'username:password'}, or it was sent improperly
+
+#### http://service/posts/<str:post_id>/comments/ retrieve post comment
+- request method: GET 
+- url parameter: **post_id**: UUID
+- example response:
+```
+{
+    "query": "comments",
+    "count": 1,
+    "size": 1,
+    "comments": [
+        {
+            "contentType": "text/markdown",
+            "content": "Commenting on your own posts *in* _markdown_",
+            "published": "2020-03-24T00:01:23.767Z",
+            "author": {
+                "last_login": "2020-03-24T15:00:40.002Z",
+                "username": "mandala_joe",
+                "first_name": "joe",
+                "last_name": "joe",
+                "email": "joe@mandala.ca",
+                "is_active": true,
+                "date_joined": "2020-03-23T23:59:33.818Z",
+                "id": "1ab9cf9a-fb38-45ce-b34c-c6e124231eb6",
+                "bio": "",
+                "host": "cmput404-group-project-mandala.herokuapp.com",
+                "display_name": "Mandala Joe",
+                "url": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+                "github": "https://github.com/AustinGrey"
+            },
+            "parentPost": "08c9fe2b-0bc0-4dd5-b5cd-f27cc4f5b861",
+            "id": "00821a16-28c7-41aa-9915-b9153fb93056"
+        }
+    ]
+}
+```
