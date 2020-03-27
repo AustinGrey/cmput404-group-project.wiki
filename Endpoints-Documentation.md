@@ -1,3 +1,5 @@
+NOTICE: These API endpoints are also used by our front end system. In order to ensure you receive our API responses and not redirects to log into our HTML webpages, you should pass the "Accept: application/json" header in your request.
+
 
 #### http://service/author/<str:author_id>/ retrieve author's profile
 - request method: GET 
@@ -437,3 +439,117 @@
 * 404: author not found, User does not exist
 * 403: You must be logged in to access this Endpoint
 * 200: success retrieval of visible posts
+
+#### http://service/posts Gets all the public posts available stored on the server
+- request method: GET
+- query parameters:
+  - size: the number of posts to retrieve on a page
+  - page: which page of posts to retrieve
+```
+{
+    "query": "posts",
+    "count": 2,
+    "size": 2,
+    "posts": [
+        {
+            "title": "A Post from Mandala",
+            "source": "https://cmput404-group-project-mandala.herokuapp.com/posts/08c9fe2b0bc04dd5b5cdf27cc4f5b861",
+            "origin": "https://cmput404-group-project-mandala.herokuapp.com/posts/08c9fe2b0bc04dd5b5cdf27cc4f5b861",
+            "description": "Posting from Mandala for the first time",
+            "contentType": "TYPE_MARKDOWN",
+            "content": "Hey everyone? How is it going? What is your *favorite* food?",
+            "author": {
+                "id": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+                "host": "cmput404-group-project-mandala.herokuapp.com",
+                "displayName": "Mandala Joe",
+                "url": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+                "github": "https://github.com/AustinGrey"
+            },
+            "categories": [
+                "welcome"
+            ],
+            "count": 1,
+            "size": 352,
+            "next": "https://cmput404-group-project-mandala.herokuapp.com/posts/08c9fe2b0bc04dd5b5cdf27cc4f5b861/comments",
+            "comments": [
+                {
+                    "author": {
+                        "id": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+                        "host": "cmput404-group-project-mandala.herokuapp.com",
+                        "displayName": "Mandala Joe",
+                        "url": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+                        "github": "https://github.com/AustinGrey"
+                    },
+                    "comment": "Commenting on your own posts *in* _markdown_",
+                    "contentType": "text/markdown",
+                    "published": "2020-03-24T00:01:23.767Z",
+                    "id": "00821a1628c741aa9915b9153fb93056"
+                }
+            ],
+            "published": "2020-03-24T00:00:54.301Z",
+            "id": "08c9fe2b0bc04dd5b5cdf27cc4f5b861",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        },
+        {
+            "title": "My new science experiment",
+            "source": "https://cmput404-group-project-mandala.herokuapp.com/posts/b5f051566c7d42dfaa247cb3cadaa1bc",
+            "origin": "https://cmput404-group-project-mandala.herokuapp.com/posts/b5f051566c7d42dfaa247cb3cadaa1bc",
+            "description": "Talking about my new science experiment",
+            "contentType": "TYPE_PLAIN",
+            "content": " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ornare elit sem, ut mollis felis porttitor quis. Sed dapibus ullamcorper blandit. Suspendisse tincidunt accumsan libero a interdum. Phasellus arcu turpis, efficitur nec orci eu, condimentum dapibus nisi. Mauris porttitor tristique finibus. Nunc non mi vel sapien tristique interdum. In quis justo id lacus lobortis fermentum vel egestas purus. Quisque tincidunt nibh ex. Etiam non augue aliquet, tincidunt tellus in, convallis arcu. Praesent ullamcorper tortor diam, sit amet lobortis tortor imperdiet quis.\r\n\r\nNulla suscipit sit amet libero in rutrum. Donec sed efficitur tellus, sed pretium urna. Phasellus nisi enim, ultrices ac elementum vel, posuere id risus. In sodales enim non est viverra, finibus viverra erat porttitor. Aenean vulputate, odio vitae bibendum pulvinar, augue turpis hendrerit urna, nec feugiat enim mi in velit. Mauris suscipit, augue sed rhoncus cursus, tortor tortor vehicula leo, sed fringilla libero nisi at enim. Ut sit amet vulputate lectus. Duis convallis quam lectus, hendrerit bibendum dui ultricies in. Aenean condimentum laoreet lectus sit amet imperdiet. Proin eget tempor libero. Sed et est orci. Cras in neque in justo ullamcorper porttitor eleifend suscipit sem. Proin ultricies nec enim eu efficitur. Curabitur vestibulum malesuada massa, sed pulvinar nulla ornare placerat. Donec luctus, nibh sed pretium vulputate, mi arcu pellentesque dolor, eget tempus mauris odio nec libero. Vivamus nec interdum quam, vitae aliquam orci. ",
+            "author": {
+                "id": "cmput404-group-project-mandala.herokuapp.com/author/e95f822df831464eafc79ab66ab38741",
+                "host": "cmput404-group-project-mandala.herokuapp.com",
+                "displayName": "Mandala Stacy",
+                "url": "cmput404-group-project-mandala.herokuapp.com/author/e95f822df831464eafc79ab66ab38741",
+                "github": ""
+            },
+            "categories": [
+                "science"
+            ],
+            "count": 2,
+            "size": 1876,
+            "next": "https://cmput404-group-project-mandala.herokuapp.com/posts/b5f051566c7d42dfaa247cb3cadaa1bc/comments",
+            "comments": [
+                {
+                    "author": {
+                        "id": "cmput404-group-project-mandala.herokuapp.com/author/a4d9bf5c087941c28f83159e73e6ce2d",
+                        "host": "cmput404-group-project-mandala.herokuapp.com",
+                        "displayName": "ColeBoytinck",
+                        "url": "cmput404-group-project-mandala.herokuapp.com/author/a4d9bf5c087941c28f83159e73e6ce2d",
+                        "github": "https://github.com/ColeBoytinck"
+                    },
+                    "comment": "This is a comment",
+                    "contentType": "",
+                    "published": "2020-03-24T00:52:52.235Z",
+                    "id": "3ca616bf3305472a9511f139f89779ff"
+                },
+                {
+                    "author": {
+                        "id": "cmput404-group-project-mandala.herokuapp.com/author/a4d9bf5c087941c28f83159e73e6ce2d",
+                        "host": "cmput404-group-project-mandala.herokuapp.com",
+                        "displayName": "ColeBoytinck",
+                        "url": "cmput404-group-project-mandala.herokuapp.com/author/a4d9bf5c087941c28f83159e73e6ce2d",
+                        "github": "https://github.com/ColeBoytinck"
+                    },
+                    "comment": "Leave a comment",
+                    "contentType": "",
+                    "published": "2020-03-24T03:06:35.131Z",
+                    "id": "47ed0b5dc7a74c869b3bca89fc12b0ba"
+                }
+            ],
+            "published": "2020-03-24T00:26:42.321Z",
+            "id": "b5f051566c7d42dfaa247cb3cadaa1bc",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        }
+    ]
+}
+```
+- Will error out if you request the HTML page and are not logged in as a user locally. Servers wishing to connect using the API must pass the accept header in order to receive JSON
+- response status codes:
+  - 200: successful retrieval of posts
+  - 401: you did not send Authentication: basic {base64 of 'username:password'}, or it was sent improperly
