@@ -591,5 +591,5 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 response status code:
 404: Post not found, post does not exist
 403: You must be logged in to access this Endpoint
-200: success retrieval of visible posts
+200: success retrieval of visible comments
 ```
