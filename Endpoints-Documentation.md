@@ -1,9 +1,8 @@
 NOTICE: These API endpoints are also used by our front end system. In order to ensure you receive our API responses and not redirects to log into our HTML webpages, you should pass the "Accept: application/json" header in your request.
 
 
-#### http://service/author/<str:author_id>/ retrieve author's profile
+#### `http://service/author/<author_id: UUID>` to retrieve author's profile
 - request method: GET 
-- url parameter: **author_id**: UUID
 - example response:
 ```
 {
@@ -34,7 +33,10 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 * 405: request methods not allowed
 * 200: success retrieval of author information
 
-#### http://service/author/ retrieve all authors registered on the server
+***
+
+#### `http://service/author` retrieve all LOCAL authors registered on the server
+NO AUTHENTICATION REQUIRED FOR THIS ENDPOINT
 - request method: GET 
 - example response:
 
@@ -72,9 +74,11 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 * 405: Method not allowed, only GET would work
 * 200: success retrieval of author information
 
-#### http://service/author/<str:author1_id>/friends/<path:author2_id>/ Ask if 2 authors are friends
+
+***
+
+#### `http://service/author/<author1_id:UUID>/friends/<author2_id: URL>/` Ask if 2 authors are friends
 - request method: GET 
-- url parameter: **author1_id**: UUID **author2_id**: full url of author (w/o protocol)
 - example response:
 ```
 {	"query":"friends",
@@ -92,9 +96,12 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 * 200: succesfully retrieval of friendship information
 * 401: authentication required
 
-#### http://service/<str:author_id>/addfriend/ view a list of available authors to befriend
+
+***
+
+#### `http://service/<author_id: UUID>/addfriend/` view a list of available authors to befriend
+INTERNAL ENDPOINT 
 - request method: GET 
-- url parameter: **author1_id**: UUID
 - example response:
 ```
 {
@@ -111,23 +118,11 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 404: author record not found 
 200: succesfully retrieval of available friends information
 
-#### http://service/author/unfriend unfriend two authors given in request body
-- request method: POST
-- example request body:
-```
-{
-	"author_id" : "127.0.0.1:8000/author/9d411951f13246728c2a1d00c081e680",
-	"friend_id" : "localhost:8000/author/99baa477e25b406696f0f61655716197"
-}
-```
-- response status code: 
-- 422: request body missing field 
-- 405: request methods not allowed 
-- 404: trying to remove friendship that does not exist
-- 200: successfully removal of friendship
 
-#### http://service/author/<path:author_id>/friends/ 
-- url parameter: **author_id**: full url of author
+***
+
+#### `http://service/author/<author_id: URL>/friends/ `
+
 - request method: **POST** ask a service if anyone in the list is a friend
 - example request body:
 ```
@@ -177,7 +172,9 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 - 401: Authentication required
 
 
-#### http://service/friendrequest to make a friend request
+***
+
+#### `http://service/friendrequest` to make a friend request
 - request method: POST
 - example request body:
 ```
@@ -200,12 +197,15 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 ```
 - response status code: 
 - 422: post body missing entires
-- 200: firendrequest successfully sent 
+- 201: firendrequest successfully sent 
 - 405: request methods not allowed 
 - 409: send friend request when two users already friended or already in a follow relationship
 - 401: Authentication required
 
-#### http://service/friendrequest/handle
+
+***
+
+#### `http://service/friendrequest/handle`
 
 - request method: **POST** to accept a friend request
 - example request body:
@@ -253,10 +253,15 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 - 405: request methods not allowed
 - 422: request body missing entries 
 - 404: handle a friend request that doesn't exist
-- 200: friend request successfully handled 
+- 200: friend request rejected 
+- 201: friendship established 
+- 409: conflict: pre-existing friendship 
 
-#### http://service/friendrequest/<str:author_id> to retrieve pending requests of author 
 
+***
+
+#### `http://service/friendrequest/<author_id: UUID>` to retrieve pending requests of author 
+INTERNAL ENDPOINT
 - request method: GET 
 - example response: 
 ```
@@ -273,15 +278,41 @@ NOTICE: These API endpoints are also used by our front end system. In order to e
 - 405: request method not allowed 
 - 200: successful retrieval of information
 
-#### http://service/user/login display user login page
+
+***
+
+
+#### `http://service/author/profile/<author_id: URL>` to return full information of a given UNIVERSAL author 
+INTERNAL ENDPOINT
+- request method: GET 
+- example response: 
+```
+
+{
+     "id": "https://testing-mandala.herokuapp.com/author/283eea228e5f45939ee4854a49bdd1d8",
+     "host": "https://testing-mandala.herokuapp.com",
+     "url": "https://testing-mandala.herokuapp.com/author/283eea228e5f45939ee4854a49bdd1d8",
+     "displayName": "snake",
+
+},
+
+```
+- response status code: 
+- 404: failure to retrieve author information
+- 405: method not allowed 
+- 200: success
+
+***
+
+#### `http://service/user/login` display user login page
 - request method: GET
 
-#### http://service/user/signup display user signup page 
+#### `http://service/user/signup` display user signup page 
 - request method: POST 
 
-#### http://service/user/logout display user logout page 
+#### `http://service/user/logout` display user logout page 
 - request method: GET
-
+***
 
 #### http://service/author/posts retrieve posts that are visible to the currently authenticated user
 - request method: GET 
