@@ -585,6 +585,8 @@ INTERNAL ENDPOINT
   - 200: successful retrieval of posts
   - 401: you did not send Authentication: basic {base64 of 'username:password'}, or it was sent improperly
 
+***
+
 #### http://service/posts/<str: post_id> RESTful API for accessing post information, inserting or updating
 - request method: 
     - GET: Get a response just like //service/posts, except with only one post if JSON is requested. Otherwise an HTML page for locally viewing the post
@@ -623,6 +625,8 @@ An example body for PUT and POST is as follows
   - 200: successful retrieval of posts
   - 401: you did not send Authentication: basic {base64 of 'username:password'}, or it was sent improperly
   - 400: you attempted to send a request for an author you do not have authority to make posts or edit posts for.
+
+***
 
 
 #### http://service/posts/<str:post_id>/comments/ retrieve post comment
