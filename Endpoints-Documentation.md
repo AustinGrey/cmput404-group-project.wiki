@@ -585,6 +585,46 @@ INTERNAL ENDPOINT
   - 200: successful retrieval of posts
   - 401: you did not send Authentication: basic {base64 of 'username:password'}, or it was sent improperly
 
+#### http://service/posts/<str: post_id> RESTful API for accessing post information, inserting or updating
+- request method: 
+    - GET: Get a response just like //service/posts, except with only one post if JSON is requested. Otherwise an HTML page for locally viewing the post
+    - PUT: Insert OR Update a post with a JSON body
+    - POST: Insert a post with a JSON body, updates are rejected
+- Note that the post_id must be a valid UUID, and that passing in an ID in the body will be ignored in favor of the endpoint uri post_id
+- Note that locally authenticated authors can only PUT or POST to posts under their own account. Servers can only PUT or POST to authors signed up on our system.
+
+An example body for PUT and POST is as follows
+```
+{
+    "title": "A Post from Mandala",
+    "source": "https://cmput404-group-project-mandala.herokuapp.com/posts/08c9fe2b0bc04dd5b5cdf27cc4f5b861"
+    "origin": "https://cmput404-group-project-mandala.herokuapp.com/posts/08c9fe2b0bc04dd5b5cdf27cc4f5b861",
+    "description": "Posting from Mandala for the first time",
+    "contentType": "TYPE_MARKDOWN",
+    "content": "Hey everyone? How is it going? What is your *favorite* food?",
+    "author": {
+        "id": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+        "host": "cmput404-group-project-mandala.herokuapp.com",
+        "displayName": "Mandala Joe",
+        "url": "cmput404-group-project-mandala.herokuapp.com/author/1ab9cf9afb3845ceb34cc6e124231eb6",
+        "github": "https://github.com/AustinGrey"
+    },
+    "categories": [
+        "welcome"
+    ],
+    "published": "2020-03-24T00:00:54.301Z",
+    "visibility": "PUBLIC",
+    "visibleTo": [],
+    "unlisted": false
+}
+```
+- Will error out if you request the HTML page and are not logged in as a user locally. Servers wishing to connect using the API must pass the accept header in order to receive JSON
+- response status codes:
+  - 200: successful retrieval of posts
+  - 401: you did not send Authentication: basic {base64 of 'username:password'}, or it was sent improperly
+  - 400: you attempted to send a request for an author you do not have authority to make posts or edit posts for.
+
+
 #### http://service/posts/<str:post_id>/comments/ retrieve post comment
 - request method: GET 
 - url parameter: **post_id**: UUID
