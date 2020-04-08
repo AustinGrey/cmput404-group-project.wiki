@@ -703,8 +703,10 @@ response status code:
         "message":"Comment not allowed"
 }
 ```
+response status code:
 200: add comment successful 
-405: add comment failed
+403: add comment failed
+
 
 ***
 
