@@ -629,7 +629,7 @@ An example body for PUT and POST is as follows
 ***
 
 
-#### http://service/posts/<str:post_id>/comments/ retrieve post comment
+#### http://service/posts/<str:post_id>/comments/ retrieve or add post comment
 - request method: GET 
 - url parameter: **post_id**: UUID
 - example response:
@@ -680,9 +680,9 @@ response status code:
         "author": {
             "id": "http://test-mandala.herokuapp.com/author/ba42d51763654c5a90affd1568367f38",
     		"host": "test-mandala.herokuapp.com",
-    		"displayName": "hyeon"
+    		"displayName": "Mandala"
         },
-        "comment": "checking foaf2",
+        "comment": "this is a comment to a local post",
         "contentType": "text/plain",
         "published": "2020-04-04T20:50:33.240Z",
         "id": "c078acf7-b77e-4cd2-a886-8e311e3cba68"
@@ -725,4 +725,18 @@ response status code:
 ***
 
 
+***
 
+#### http://service/view_post/<path:post_path>/comments/  retrieves comments of a post regardless if local or foreign. Also, if it is a foreign posts and request method is POST, it will send a addComment query to the foreign server.
+- request method: GET, POST
+- url parameter: **post_path**: fully qualified path to the post, without the protocol
+- returns: If request method is GET, returns JSON. If request method is POST, returns Http response.
+- Requires a local user account, foreign server accounts will receive an HTML page with an error
+
+
+
+response status code:
+200: add comment successful 
+403: add comment failed
+
+***
