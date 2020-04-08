@@ -663,8 +663,49 @@ An example body for PUT and POST is as follows
         }
     ]
 }
+```
+
 response status code:
 404: Post not found, post does not exist
 403: You must be logged in to access this Endpoint
 200: success retrieval of visible comments
+
+- request method: POST  
+- example request:
 ```
+{
+    "query": "addComment",
+    "post": "http://test-mandala.herokuapp.com/posts/b2a3ddbdbcaa47c18ce5cf59dc77d1ca",
+    "comment": {
+        "author": {
+            "id": "http://test-mandala.herokuapp.com/author/ba42d51763654c5a90affd1568367f38",
+    		"host": "test-mandala.herokuapp.com",
+    		"displayName": "hyeon"
+        },
+        "comment": "checking foaf2",
+        "contentType": "text/plain",
+        "published": "2020-04-04T20:50:33.240Z",
+        "id": "c078acf7-b77e-4cd2-a886-8e311e3cba68"
+    }
+}
+```
+- example response:
+```
+{
+	"query": "addComment",
+        "success":true,
+        "message":"Comment Added"
+}
+
+{
+	"query": "addComment",
+        "success":false,
+        "message":"Comment not allowed"
+}
+```
+200: add comment successful 
+405: add comment failed
+
+***
+
+
