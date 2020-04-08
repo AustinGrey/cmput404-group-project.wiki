@@ -710,4 +710,19 @@ response status code:
 
 ***
 
+#### http://service/view_post/<path:post_path> retreives a post regardless if local or foreign
+- request method: GET 
+- url parameter: **post_path**: fully qualified path to the post, without the protocol
+- returns: HTML, an HTML page that displays the post using the data from the foreign or local server
+- Requires a local user account, foreign server accounts will receive an HTML page with an error
+
+
+response status code:
+404: The post path indicates it belongs on a foreign server, but we have no record of that foreign server in our database
+500: We contacted the foreign server to get the data of the post, but their response was not spec compliant and none of our adaptors were able to convert it into a spec compliant response for rendering
+200: succesfully obtained the post data and returned the rendered page
+
+***
+
+
 
